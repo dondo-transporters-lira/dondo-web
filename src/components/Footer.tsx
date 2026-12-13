@@ -1,7 +1,14 @@
 import React from 'react';
 import { Download, Mail, MessageCircle, Phone } from 'lucide-react';
-import { ADMIN_CONTACTS, BUSINESS_EMAIL, OFFICIAL_APK } from '../data/dondoData';
+import {
+  ADMIN_CONTACTS,
+  BOOKING_OFFICERS,
+  BUSINESS_EMAIL,
+  OFFICIAL_APK,
+} from '../data/dondoData';
 import { DondoLogo } from './DondoLogo';
+import { ShareDondoButton } from './ShareDondoButton';
+import { WhatsAppUsButton } from './WhatsAppUsButton';
 
 export const Footer: React.FC = () => {
   return (
@@ -18,15 +25,17 @@ export const Footer: React.FC = () => {
               Passenger road transportation across Uganda’s Lira–Elegu corridor: Lira, Kamdini,
               Gulu, Pabo, Atiak, Adjumani, Nimule, and Elegu.
             </p>
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap items-start gap-3">
               <a
                 href={OFFICIAL_APK.downloadUrl}
                 download={OFFICIAL_APK.filename}
-                className="inline-flex items-center gap-2 bg-[#D8B54A] hover:bg-[#e5c560] text-[#071A2B] font-bold text-xs px-4 py-2.5 rounded-lg transition-colors min-h-[40px]"
+                className="inline-flex items-center justify-center gap-2 bg-[#D8B54A] hover:bg-[#e5c560] text-[#071A2B] font-bold text-xs px-4 py-2.5 rounded-lg transition-colors min-h-[40px] max-w-full"
               >
                 <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>DOWNLOAD ANDROID APP (v{OFFICIAL_APK.version})</span>
               </a>
+              <WhatsAppUsButton variant="footer" />
+              <ShareDondoButton variant="footer" />
             </div>
           </div>
 
@@ -74,10 +83,10 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Administrator Contacts */}
-          <div className="lg:col-span-5 space-y-3">
+          {/* Administration & Booking Contacts */}
+          <div className="lg:col-span-5 space-y-4">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-[#D8B54A]">
-              Administrator Contacts & Support
+              Administration Contacts
             </h3>
             <div className="space-y-3">
               {ADMIN_CONTACTS.map((admin) => (
@@ -86,7 +95,7 @@ export const Footer: React.FC = () => {
                   className="flex flex-wrap items-center justify-between gap-2 text-sm border-b border-white/5 pb-2.5"
                 >
                   <span className="text-slate-200 font-medium">
-                    {admin.name ? `${admin.designation} – ${admin.name}` : admin.designation}
+                    {admin.name} — {admin.designation}
                   </span>
                   <div className="flex items-center gap-4 font-mono text-xs">
                     <a
@@ -98,6 +107,40 @@ export const Footer: React.FC = () => {
                     </a>
                     <a
                       href={admin.whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[#FBF5E0] hover:text-[#D8B54A] transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5 text-[#D8B54A]" aria-hidden="true" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#D8B54A] pt-1">
+              Booking Officers
+            </h3>
+            <div className="space-y-2.5">
+              {BOOKING_OFFICERS.map((officer) => (
+                <div
+                  key={officer.id}
+                  className="flex flex-wrap items-center justify-between gap-2 text-sm border-b border-white/5 pb-2.5"
+                >
+                  <span className="text-slate-200 font-medium">
+                    {officer.name} ({officer.designation})
+                  </span>
+                  <div className="flex items-center gap-4 font-mono text-xs">
+                    <a
+                      href={officer.telHref}
+                      className="inline-flex items-center gap-1 text-[#FBF5E0] hover:text-[#D8B54A] transition-colors"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-[#D8B54A]" aria-hidden="true" />
+                      <span>{officer.localPhone}</span>
+                    </a>
+                    <a
+                      href={officer.whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-[#FBF5E0] hover:text-[#D8B54A] transition-colors"

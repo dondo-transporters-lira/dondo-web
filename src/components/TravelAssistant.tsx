@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Brain,
-  MessageCircle,
   MessageSquare,
   Send,
   X,
@@ -105,20 +104,9 @@ export const TravelAssistant: React.FC = () => {
 
   return (
     <>
-      {/* Fixed Bottom-Right Compact Action Cluster (<= 15% mobile sticky cap) */}
+      {/* Fixed Bottom-Right Floating Travel Assistant Trigger */}
       {!isOpen && (
-        <div className="fixed bottom-4 right-4 z-40 flex items-center gap-2.5">
-          <a
-            href="https://wa.me/256772875500"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat on WhatsApp with DONDO Transport Officer"
-            className="inline-flex items-center gap-2 bg-[#102A43] hover:bg-[#071A2B] text-white border border-white/20 text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-lg shadow-lg transition-colors min-h-[44px]"
-          >
-            <MessageCircle className="w-4 h-4 text-[#D8B54A] shrink-0" aria-hidden="true" />
-            <span className="hidden sm:inline whitespace-nowrap">WhatsApp</span>
-          </a>
-
+        <div className="fixed bottom-4 right-4 z-40">
           <button
             type="button"
             onClick={() => setIsOpen(true)}

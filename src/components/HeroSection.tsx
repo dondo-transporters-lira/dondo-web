@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import {
   OFFICIAL_LOGO,
   ROUTE_STOPS,
@@ -51,21 +51,11 @@ export const HeroSection: React.FC = () => {
               </p>
             </div>
 
-            {/* Action Cluster: WhatsApp Us & Explore Our Fleet */}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
-              <a
-                href="https://wa.me/256772875500"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-[#102A43] hover:bg-[#1B3B5A] text-white border border-white/20 font-semibold text-sm sm:text-base px-5 py-3.5 rounded-lg transition-colors duration-150 whitespace-nowrap min-h-[48px]"
-              >
-                <MessageCircle className="w-4 h-4 text-[#D8B54A] shrink-0" aria-hidden="true" />
-                <span>WhatsApp Us</span>
-              </a>
-
+            {/* Action Cluster: Explore Our Fleet */}
+            <div className="flex flex-wrap items-center gap-4">
               <a
                 href="#fleet"
-                className="inline-flex items-center justify-center gap-2 text-[#FBF5E0] hover:text-[#D8B54A] font-semibold text-sm sm:text-base px-3 py-3.5 transition-colors duration-150 whitespace-nowrap min-h-[48px]"
+                className="inline-flex items-center justify-center gap-2 bg-[#102A43] hover:bg-[#1B3B5A] text-[#FBF5E0] hover:text-[#D8B54A] border border-white/20 font-semibold text-sm sm:text-base px-5 py-3.5 rounded-lg transition-colors duration-150 whitespace-nowrap min-h-[48px]"
               >
                 <span>Explore Our Fleet</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />

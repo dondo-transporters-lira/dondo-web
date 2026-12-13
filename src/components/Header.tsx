@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { OFFICIAL_APK } from '../data/dondoData';
 import { DondoLogo } from './DondoLogo';
+import { ShareDondoButton } from './ShareDondoButton';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
@@ -18,7 +19,7 @@ export const Header: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-[#071A2B]/95 backdrop-blur-md border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4 xl:gap-6">
         <a
           href="#home"
           className="inline-flex items-center shrink-0 focus-visible:outline-[#D8B54A]"
@@ -29,7 +30,7 @@ export const Header: React.FC = () => {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-5 xl:gap-7"
+          className="hidden lg:flex items-center gap-4 xl:gap-6"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -42,11 +43,13 @@ export const Header: React.FC = () => {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <ShareDondoButton variant="header" />
+
           <a
             href={OFFICIAL_APK.downloadUrl}
             download={OFFICIAL_APK.filename}
-            className="hidden sm:inline-flex items-center gap-2 bg-[#D8B54A] hover:bg-[#e3c35e] text-[#071A2B] font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px]"
+            className="hidden sm:inline-flex items-center gap-2 bg-[#D8B54A] hover:bg-[#e3c35e] text-[#071A2B] font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px]"
           >
             <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Download App</span>
@@ -82,7 +85,8 @@ export const Header: React.FC = () => {
               </a>
             ))}
           </nav>
-          <div className="pt-3 border-t border-white/10">
+          <div className="pt-3 border-t border-white/10 space-y-2.5">
+            <ShareDondoButton variant="header-mobile" />
             <a
               href={OFFICIAL_APK.downloadUrl}
               download={OFFICIAL_APK.filename}

@@ -14,7 +14,7 @@ export const DondoLogo: React.FC<DondoLogoProps> = ({
 }) => {
   const iconDim =
     size === 'sm'
-      ? 'w-10 h-10 p-0.5 rounded-lg'
+      ? 'w-8 h-8 sm:w-10 sm:h-10 p-0.5 rounded-lg'
       : size === 'lg'
         ? 'w-20 h-20 sm:w-24 sm:h-24 p-1 rounded-xl'
         : 'w-12 h-12 p-0.5 rounded-lg';
@@ -22,7 +22,7 @@ export const DondoLogo: React.FC<DondoLogoProps> = ({
   const textClass = variant === 'light' ? 'text-white' : 'text-[#102A43]';
 
   return (
-    <span className="inline-flex items-center gap-3 shrink-0 select-none">
+    <span className="inline-flex items-center gap-2 sm:gap-3 shrink-0 select-none">
       <img
         src={OFFICIAL_LOGO.src}
         alt={OFFICIAL_LOGO.alt}
@@ -32,7 +32,11 @@ export const DondoLogo: React.FC<DondoLogoProps> = ({
       {showWordmark && (
         <span
           className={`font-display font-bold tracking-tight whitespace-nowrap shrink-0 ${
-            size === 'lg' ? 'text-xl sm:text-2xl' : 'text-base sm:text-[17px]'
+            size === 'lg'
+              ? 'text-xl sm:text-2xl'
+              : size === 'sm'
+                ? 'text-xs sm:text-[17px]'
+                : 'text-base sm:text-[17px]'
           } ${textClass}`}
         >
           DONDO TRANSPORTERS

@@ -25,13 +25,24 @@ export interface RouteStop {
 export interface AdminContact {
   id: string;
   designation: string;
-  name?: string;
+  name: string;
   localPhone: string;
   internationalDisplay: string;
   telHref: string;
   whatsappHref: string;
   whatsappNumber: string;
   responsibility: string;
+}
+
+export interface BookingOfficer {
+  id: string;
+  name: string;
+  designation: string;
+  localPhone: string;
+  internationalDisplay: string;
+  telHref: string;
+  whatsappHref: string;
+  whatsappNumber: string;
 }
 
 export interface FaqItem {
@@ -56,6 +67,12 @@ export const OFFICIAL_APK = {
 export const OFFICIAL_LOGO = {
   src: '/images/dondo-official-logo.webp',
   alt: 'Official DONDO TRANSPORTERS Logo',
+} as const;
+
+export const OFFICIAL_SHARE_DATA = {
+  title: 'DONDO TRANSPORTERS',
+  text: 'Travel with DONDO TRANSPORTERS. We travel from Lira to Elegu and vice versa. Explore our services and book your journey today!',
+  url: 'https://dondo-web.onrender.com/',
 } as const;
 
 export const UPLOADED_UA047CJ_FRONT_IMAGE =
@@ -193,38 +210,68 @@ export const ROUTE_STOPS: RouteStop[] = [
   },
 ];
 
+export const WHATSAPP_ADMIN_INTRO =
+  'Hello DONDO TRANSPORTERS Administration. I am interested in your transport services. Please assist me.';
+
+const buildAdminWhatsAppUrl = (whatsappNumber: string) =>
+  `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(WHATSAPP_ADMIN_INTRO)}`;
+
 export const ADMIN_CONTACTS: AdminContact[] = [
   {
-    id: 'director-don',
-    designation: 'Director 1',
-    name: 'Don',
+    id: 'director-okello-gabriel',
+    designation: 'Director',
+    name: 'Okello Gabriel',
     localPhone: '0774093933',
     internationalDisplay: '+256 774 093933',
     telHref: 'tel:+256774093933',
-    whatsappHref: 'https://wa.me/256774093933',
+    whatsappHref: buildAdminWhatsAppUrl('256774093933'),
     whatsappNumber: '256774093933',
     responsibility: 'Executive operations, passenger inquiries, and route coordination.',
   },
   {
-    id: 'director-tabu',
-    designation: 'Director 2',
-    name: 'Tabu',
+    id: 'assistant-director-ongom-daniel',
+    designation: 'Assistant Director',
+    name: 'Ongom Daniel',
     localPhone: '0774717962',
     internationalDisplay: '+256 774 717962',
     telHref: 'tel:+256774717962',
-    whatsappHref: 'https://wa.me/256774717962',
+    whatsappHref: buildAdminWhatsAppUrl('256774717962'),
     whatsappNumber: '256774717962',
     responsibility: 'Fleet oversight, booking assistance, and corridor operations.',
   },
   {
-    id: 'transport-officer',
+    id: 'transport-officer-bagonza-silver',
     designation: 'Transport Officer',
+    name: 'Bagonza Silver',
     localPhone: '0772875500',
     internationalDisplay: '+256 772 875500',
     telHref: 'tel:+256772875500',
-    whatsappHref: 'https://wa.me/256772875500',
+    whatsappHref: buildAdminWhatsAppUrl('256772875500'),
     whatsappNumber: '256772875500',
     responsibility: 'Daily dispatch coordination, pickup/drop-off support, and passenger assistance.',
+  },
+];
+
+export const BOOKING_OFFICERS: BookingOfficer[] = [
+  {
+    id: 'booking-okello-patrick',
+    name: 'Okello Patrick',
+    designation: 'Akia',
+    localPhone: '0777194500',
+    internationalDisplay: '+256 777 194500',
+    telHref: 'tel:+256777194500',
+    whatsappHref: 'https://wa.me/256777194500',
+    whatsappNumber: '256777194500',
+  },
+  {
+    id: 'booking-agong-jimmy',
+    name: 'Agong Jimmy',
+    designation: 'Manager',
+    localPhone: '0772531214',
+    internationalDisplay: '+256 772 531214',
+    telHref: 'tel:+256772531214',
+    whatsappHref: 'https://wa.me/256772531214',
+    whatsappNumber: '256772531214',
   },
 ];
 
@@ -269,9 +316,9 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'contact-admins',
-    question: 'How can I contact DONDO administrators directly?',
+    question: 'How can I contact DONDO administrators and booking officers directly?',
     answer:
-      'You can call or message our team on WhatsApp using the Contact section: Director 1 – Don (0774093933), Director 2 – Tabu (0774717962), or the Transport Officer (0772875500), or email silverdigitalsolutionslira@gmail.com.',
+      'Use the Contact section or WHATSAPP US menu to reach Administration: Okello Gabriel – Director (0774093933), Ongom Daniel – Assistant Director (0774717962), and Bagonza Silver – Transport Officer (0772875500), or reach our Booking Officers: Okello Patrick – Akia (0777194500) and Agong Jimmy – Manager (0772531214). Email: silverdigitalsolutionslira@gmail.com.',
   },
   {
     id: 'internet-required',
