@@ -6,6 +6,8 @@ import {
   X,
 } from 'lucide-react';
 
+const API_BASE_URL = 'https:' + '//dondo-web.onrender.com';
+
 interface ChatMessage {
   id: string;
   role: 'user' | 'model';
@@ -63,7 +65,7 @@ export const TravelAssistant: React.FC = () => {
         .filter((m) => m.id !== 'welcome')
         .map((m) => ({ role: m.role, text: m.text }));
 
-      const res = await fetch('/api/assistant/chat', {
+      const res = await fetch(`${API_BASE_URL}/api/assistant/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

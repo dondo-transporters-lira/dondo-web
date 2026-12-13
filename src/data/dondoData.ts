@@ -64,28 +64,31 @@ export const OFFICIAL_APK = {
     'https://github.com/silver-cyber-sds/dondo-transporter-downloads/releases/download/v1.2.0/DONDO_TRANSPORTER_v1.2.0_v5.apk',
 } as const;
 
+const PUBLIC_BASE = import.meta.env.BASE_URL;
+const PUBLIC_SITE_URL = 'https:' + '//dondo-transporters-lira.github.io/dondo-web/';
+
 export const OFFICIAL_LOGO = {
-  src: '/images/dondo-official-logo.webp',
+  src: `${PUBLIC_BASE}images/dondo-official-logo.webp`,
   alt: 'Official DONDO TRANSPORTERS Logo',
 } as const;
 
 export const OFFICIAL_SHARE_DATA = {
   title: 'DONDO TRANSPORTERS',
   text: 'Travel with DONDO TRANSPORTERS. We travel from Lira to Elegu and vice versa. Explore our services and book your journey today!',
-  url: 'https://dondo-web.onrender.com/',
+  url: PUBLIC_SITE_URL
 } as const;
 
 export const UPLOADED_UA047CJ_FRONT_IMAGE =
-  '/assets/aistudio/file_0000000029908207ade8d12e6d14c68b_bfcf82ad.webp';
+  `${PUBLIC_BASE}assets/aistudio/file_0000000029908207ade8d12e6d14c68b_bfcf82ad.webp`;
 
 export const UPLOADED_UA047CJ_REAR_IMAGE =
-  '/assets/aistudio/file_000000008e88821187e5310c78aa7b76_76550623.webp';
+  `${PUBLIC_BASE}assets/aistudio/file_000000008e88821187e5310c78aa7b76_76550623.webp`;
 
 export const UPLOADED_UA146EF_IMAGE =
-  '/assets/aistudio/file_0000000084e0821188cb2ed19332f1e2_ba716fbf.webp';
+  `${PUBLIC_BASE}assets/aistudio/file_0000000084e0821188cb2ed19332f1e2_ba716fbf.webp`;
 
 export const UPLOADED_UBS141D_FRONT_IMAGE =
-  '/assets/aistudio/file_000000007c1c8211a78ba35ffd016583_c49fac39.webp';
+  `${PUBLIC_BASE}assets/aistudio/file_000000007c1c8211a78ba35ffd016583_c49fac39.webp`;
 
 export const FLEET_VEHICLES: FleetVehicle[] = [
   {
