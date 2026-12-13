@@ -1,0 +1,6 @@
+{
+  "name": "DONDO TRANSPORTERS",
+  "description": "Official passenger transportation platform for DONDO TRANSPORTERS serving the Lira to Elegu corridor in Uganda. Explore our fleet, route stops, administrator contacts, and download the DONDO TRANSPORTER Android app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
