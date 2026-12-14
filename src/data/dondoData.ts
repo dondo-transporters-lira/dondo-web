@@ -53,15 +53,15 @@ export interface FaqItem {
 
 export const OFFICIAL_APK = {
   appName: 'DONDO TRANSPORTER',
-  version: '1.2.0',
-  versionCode: 5,
+  version: '1.2.1',
+  versionCode: 6,
   packageName: 'com.dondotransporter.app',
   minAndroid: 'Android 7.0 (API 24)',
   techStack: ['Kotlin', 'Jetpack Compose', 'MVVM', 'Supabase'],
-  filename: 'DONDO_TRANSPORTER_v1.2.0_v5.apk',
-  sizeLabel: '19.8 MB',
+  filename: 'DONDO_TRANSPORTER_v1.2.1_v6.apk',
+  sizeLabel: '19.9 MB',
   downloadUrl:
-    'https://github.com/silver-cyber-sds/dondo-transporter-downloads/releases/download/v1.2.0/DONDO_TRANSPORTER_v1.2.0_v5.apk',
+    'https://github.com/silver-cyber-sds/dondo-transporter-downloads/releases/download/v1.2.1/DONDO_TRANSPORTER_v1.2.1_v6.apk',
 } as const;
 
 const PUBLIC_BASE = import.meta.env.BASE_URL;
@@ -285,13 +285,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'download-app',
     question: 'How do I download the DONDO TRANSPORTER Android application?',
     answer:
-      'Tap any "DOWNLOAD ANDROID APP" button on this website to download the official installation file (DONDO_TRANSPORTER_v1.2.0_v5.apk) directly to your Android device from our verified release server.',
+      'Tap any "DOWNLOAD ANDROID APP" button on this website to download the official installation file (DONDO_TRANSPORTER_v1.2.1_v6.apk) directly to your Android device from our verified release server.',
   },
   {
     id: 'install-apk',
     question: 'How do I install the APK outside Google Play?',
     answer:
-      'Once DONDO_TRANSPORTER_v1.2.0_v5.apk finishes downloading, open your browser downloads or Android Files app and tap the file. When Android prompts for permission to "Install unknown apps", allow your browser or file manager to proceed, then tap Install. Only install the APK downloaded from this official website.',
+      'Once DONDO_TRANSPORTER_v1.2.1_v6.apk finishes downloading, open your browser downloads or Android Files app and tap the file. When Android prompts for permission to "Install unknown apps", allow your browser or file manager to proceed, then tap Install. Only install the APK downloaded from this official website.',
   },
   {
     id: 'register',
